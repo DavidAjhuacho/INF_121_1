@@ -1,81 +1,70 @@
 package Ejercicio_8;
 
-import java.util.Scanner;
+/** Simple (linear) queue of evaluations. */
+public class ColaSimpleEvaluacion extends ColaEvaluacion {
 
-
-public class ColaSimpleEvaluacion extends ColaEvaluacion{
-	ColaSimpleEvaluacion(){
-		super();
-	}	
-	
-	
+	// fr points to the slot before the first element, so fr == fi means no elements.
 	boolean esVacia() {
-		return (fr==fi);
+		return (fr == fi);
 	}
-	
+
 	boolean esLlena() {
-		return (fi==max-1);
+		return (fi == max - 1);
 	}
-	
-	
+
 	void adicionar(Evaluacion x) {
-		if(!esLlena()) {
+		if (!esLlena()) {
 			fi++;
-			v[fi]=x;			
-		}else {
+			v[fi] = x;
+		} else {
 			System.out.println("Cola Simple llena!");
 		}
-		
 	}
-	
-	
+
+	// Returns an empty evaluation if the queue is empty.
+	// Indexes are reset when the last element leaves, so the array can be reused.
 	Evaluacion eliminar() {
-		Evaluacion x=new Evaluacion();
-		if(!esVacia()) {
+		Evaluacion x = new Evaluacion();
+		if (!esVacia()) {
 			fr++;
-			x=v[fr];
-			if(fr==fi) {
-				fr=fi=-1;
+			x = v[fr];
+			if (fr == fi) {
+				fr = fi = -1;
 			}
-		}else {
+		} else {
 			System.out.println("Cola Simple vacia!");
 		}
 		return x;
 	}
-	
+
 	void llenar(int n) {
-		Scanner sc=new Scanner(System.in);
-		for(int i=0;i<n;i++) {
-			Evaluacion x=new Evaluacion();
+		for (int i = 0; i < n; i++) {
+			Evaluacion x = new Evaluacion();
 			x.leer();
 			adicionar(x);
-		}		
+		}
 	}
-	
-	
+
+	// Moves every element of Z to the end of this queue, leaving Z empty.
 	void vaciar(ColaSimpleEvaluacion Z) {
-		while(!Z.esVacia()) {
+		while (!Z.esVacia()) {
 			adicionar(Z.eliminar());
-		}		
+		}
 	}
-	
-	
+
 	int nroElementos() {
-		return (fi-fr);
+		return (fi - fr);
 	}
-	
+
+	// Rotates the queue once (remove, print, add back) so it keeps its original order.
 	void mostrar() {
-		int n=nroElementos();
+		int n = nroElementos();
 		System.out.println("Cola simple Evaluacion:");
-		for(int i=0;i<n;i++) {
-			Evaluacion x=eliminar();
+		for (int i = 0; i < n; i++) {
+			Evaluacion x = eliminar();
 			x.mostrar();
 			adicionar(x);
-		}		
+		}
 		System.out.println("....");
 	}
-	
-	
-	
-	
 }

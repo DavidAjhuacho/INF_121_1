@@ -2,8 +2,10 @@ package Ejercicio_4;
 
 import java.util.Scanner;
 
+/** Exercise 4: removes books with an odd page count or a title starting with a vowel. */
 public class Principal {
 
+	// Rotates the queue once and only adds back the books that should stay.
 	static void eliminarVocImp(ColaSimpleLibro A) {
 		int n = A.nroElementos();
 		for (int i = 0; i < n; i++) {
@@ -18,7 +20,6 @@ public class Principal {
 	}
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
 		Scanner sc = new Scanner(System.in);
 		ColaSimpleLibro A = new ColaSimpleLibro();
 		A.llenar(sc.nextInt());
@@ -26,5 +27,4 @@ public class Principal {
 		eliminarVocImp(A);
 		A.mostrar();
 	}
-
 }

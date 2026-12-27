@@ -1,81 +1,70 @@
 package Ejercicio_4;
 
-import java.util.Scanner;
+/** Simple (linear) queue of books. */
+public class ColaSimpleLibro extends ColaLibro {
 
-
-public class ColaSimpleLibro extends ColaLibro{
-	ColaSimpleLibro(){
-		super();
-	}	
-	
-	
+	// fr points to the slot before the first element, so fr == fi means no elements.
 	boolean esVacia() {
-		return (fr==fi);
+		return (fr == fi);
 	}
-	
+
 	boolean esLlena() {
-		return (fi==max-1);
+		return (fi == max - 1);
 	}
-	
-	
+
 	void adicionar(Libro x) {
-		if(!esLlena()) {
+		if (!esLlena()) {
 			fi++;
-			v[fi]=x;			
-		}else {
+			v[fi] = x;
+		} else {
 			System.out.println("Cola Simple llena!");
 		}
-		
 	}
-	
-	
+
+	// Returns an empty book if the queue is empty.
+	// Indexes are reset when the last element leaves, so the array can be reused.
 	Libro eliminar() {
-		Libro x=new Libro();
-		if(!esVacia()) {
+		Libro x = new Libro();
+		if (!esVacia()) {
 			fr++;
-			x=v[fr];
-			if(fr==fi) {
-				fr=fi=-1;
+			x = v[fr];
+			if (fr == fi) {
+				fr = fi = -1;
 			}
-		}else {
+		} else {
 			System.out.println("Cola Simple vacia!");
 		}
 		return x;
 	}
-	
+
 	void llenar(int n) {
-		Scanner sc=new Scanner(System.in);
-		for(int i=0;i<n;i++) {
-			Libro x=new Libro();
+		for (int i = 0; i < n; i++) {
+			Libro x = new Libro();
 			x.leer();
 			adicionar(x);
-		}		
+		}
 	}
-	
-	
+
+	// Moves every element of Z to the end of this queue, leaving Z empty.
 	void vaciar(ColaSimpleLibro Z) {
-		while(!Z.esVacia()) {
+		while (!Z.esVacia()) {
 			adicionar(Z.eliminar());
-		}		
+		}
 	}
-	
-	
+
 	int nroElementos() {
-		return (fi-fr);
+		return (fi - fr);
 	}
-	
+
+	// Rotates the queue once (remove, print, add back) so it keeps its original order.
 	void mostrar() {
-		int n=nroElementos();
+		int n = nroElementos();
 		System.out.println("Cola simple Libro:");
-		for(int i=0;i<n;i++) {
-			Libro x=eliminar();
+		for (int i = 0; i < n; i++) {
+			Libro x = eliminar();
 			x.mostrar();
 			adicionar(x);
-		}		
+		}
 		System.out.println("....");
 	}
-	
-	
-	
-	
 }

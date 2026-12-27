@@ -2,6 +2,7 @@ package Ejercicio_2;
 
 import java.util.Scanner;
 
+/** Exam with the student's name, the course code and the grade. */
 public class Examen {
 	private String nombreEstudiante, siglaMateria;
 	private double nota;
@@ -30,32 +31,29 @@ public class Examen {
 		this.nota = nota;
 	}
 
-	
-	Examen(){
-		nombreEstudiante=siglaMateria="";
-		nota=0;
+	Examen() {
+		nombreEstudiante = siglaMateria = "";
+		nota = 0;
 	}
-	
-	
-	Examen(String nombreEstudiante, String siglaMateria, double nota){
-		this.nombreEstudiante=nombreEstudiante;
-		this.siglaMateria=siglaMateria;
-		this.nota=nota;
+
+	Examen(String nombreEstudiante, String siglaMateria, double nota) {
+		this.nombreEstudiante = nombreEstudiante;
+		this.siglaMateria = siglaMateria;
+		this.nota = nota;
 	}
-	
+
 	void leer() {
-		Scanner sc=new Scanner(System.in);
+		Scanner sc = new Scanner(System.in);
 		System.out.println("Examen...");
 		System.out.println("nombreEstudiante?");
-		this.nombreEstudiante=sc.nextLine();
+		nombreEstudiante = sc.nextLine();
 		System.out.println("sigla materia?");
-		this.siglaMateria=sc.nextLine();
+		siglaMateria = sc.nextLine();
 		System.out.println("nota?");
-		this.nota=sc.nextDouble();		
+		nota = sc.nextDouble();
 	}
-	
-	
+
 	void mostrar() {
-		System.out.println("Examen["+this.nombreEstudiante+", "+this.siglaMateria+", "+this.nota+"]");		
-	}	
+		System.out.println("Examen[" + nombreEstudiante + ", " + siglaMateria + ", " + nota + "]");
+	}
 }

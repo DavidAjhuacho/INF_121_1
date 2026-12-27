@@ -2,6 +2,7 @@ package Ejercicio_8;
 
 import java.util.Scanner;
 
+/** Evaluation that links a grade to a student's ID number (ci). */
 public class Evaluacion {
 	private int ci, nota;
 
@@ -20,28 +21,26 @@ public class Evaluacion {
 	public void setNota(int nota) {
 		this.nota = nota;
 	}
-	
-	Evaluacion(){
-		ci=nota=0;
+
+	Evaluacion() {
+		ci = nota = 0;
 	}
-	
-	Evaluacion(int ci, int nota){
-		this.ci=ci;
-		this.nota=nota;
+
+	Evaluacion(int ci, int nota) {
+		this.ci = ci;
+		this.nota = nota;
 	}
-	
-	
+
 	void leer() {
-		Scanner sc=new Scanner(System.in);
+		Scanner sc = new Scanner(System.in);
 		System.out.println("Evaluacion...");
 		System.out.println("CI?");
-		this.ci=sc.nextInt();
+		ci = sc.nextInt();
 		System.out.println("Nota?");
-		this.nota=sc.nextInt();
+		nota = sc.nextInt();
 	}
-	
+
 	void mostrar() {
-		System.out.println("Evaluacion["+this.nota+", CI="+this.ci+"]");
+		System.out.println("Evaluacion[" + nota + ", CI=" + ci + "]");
 	}
-	
 }
